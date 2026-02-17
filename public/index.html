@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoHub - Find Your Car | New & Pre-Owned Car Sales</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#1e40af', // Darker Blue for main brand color
+                        'brand-accent': '#f59e0b', // Amber for CTAs
+                        'dark-bg': '#0f172a', // Slate-900 for dark background
+                        'dark-card': '#1e293b', // Slate-800 for card backgrounds
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom styles for the Booking Modal */
+        .modal {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out;
+        }
+        /* Custom styles for the navigation dropdown */
+        .dropdown-content {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-gray-100 antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-dark-bg/95 backdrop-blur-sm shadow-xl border-b border-brand-blue/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Updated -->
+                <a href="#" class="text-3xl font-extrabold text-brand-blue hover:text-brand-accent transition duration-300">
+                    AUTOHUB - FIND YOUR CAR
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-6 font-semibold items-center">
+                    <!-- Buy Dropdown Menu -->
+                    <div class="relative group">
+                        <button class="text-gray-300 hover:text-white transition duration-200 py-2 px-3 flex items-center border-b-2 border-transparent hover:border-brand-accent">
+                            Buy Vehicles
+                            <svg class="w-4 h-4 ml-1 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <!-- Dropdown Content -->
+                        <div class="dropdown-content absolute left-1/2 -translate-x-1/2 mt-1 w-48 bg-dark-card rounded-lg shadow-2xl py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transform scale-95 group-hover:scale-100">
+                            <a href="#new-cars" class="block px-4 py-2 text-gray-300 hover:bg-slate-700 hover:text-brand-accent transition duration-150 rounded-md">New Vehicles</a>
+                            <a href="#pre-owned" class="block px-4 py-2 text-gray-300 hover:bg-slate-700 hover:text-brand-accent transition duration-150 rounded-md">Pre-Owned Market</a>
+                        </div>
+                    </div>
+                    <!-- 'Contact Us' link was removed previously -->
+                </nav>
+                
+                <!-- CTA Button was here - NOW REMOVED -->
+                <div class="hidden md:block">
+                    <!-- Placeholder to maintain some spacing if needed, but keeping it empty to remove the button -->
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-400 hover:text-white focus:outline-none p-2 rounded-lg hover:bg-slate-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 px-4 bg-slate-900 border-t border-slate-700">
+            <nav class="flex flex-col space-y-2">
+                <h4 class="px-3 pt-2 text-sm font-bold text-gray-500 uppercase tracking-wider">Buy Vehicles</h4>
+                <a href="#new-cars" class="block px-3 py-2 rounded-md font-medium text-white hover:bg-slate-700">New Vehicles</a>
+                <a href="#pre-owned" class="block px-3 py-2 rounded-md font-medium text-white hover:bg-slate-700">Pre-Owned Market</a>
+                <!-- The "Start Search" button was here - NOW REMOVED -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 bg-dark-card border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tighter mb-4 text-white">
+                The Road to Your Next <span class="text-brand-blue">Adventure</span>
+            </h1>
+            <p class="text-xl text-gray-400 mb-10 max-w-3xl mx-auto">
+                Explore thousands of new and certified pre-owned cars from top manufacturers. Find the perfect vehicle for your lifestyle and budget.
+            </p>
+            <div class="flex justify-center gap-6">
+                <a href="#new-cars" class="px-8 py-3 bg-brand-blue text-white font-bold rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                    Shop New Cars
+                </a>
+                <a href="#pre-owned" class="px-8 py-3 bg-gray-600 text-white font-bold rounded-full shadow-lg hover:bg-gray-700 transition duration-300 transform hover:scale-105">
+                    Shop Pre-Owned
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Cars Section -->
+    <section id="new-cars" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12 border-b-4 border-brand-blue/50 pb-2 inline-block mx-auto text-white">
+            Brand New 2024 Models
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Car Card Template (New Car 1) -->
+            <div class="car-card bg-dark-card rounded-xl overflow-hidden shadow-2xl hover:shadow-brand-blue/50 transition duration-500 transform hover:-translate-y-1">
+                <img class="w-full h-48 object-cover" 
+                     src="https://placehold.co/600x400/1e40af/ffffff?text=New+Electric+SUV" 
+                     alt="Zenith Electric SUV" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/374151/ffffff?text=Image+Missing';">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-white">Zenith EV-X</h3>
+                        <!-- Price in INR Lakhs -->
+                        <span class="text-brand-accent text-2xl font-extrabold">₹65,00,000</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm font-medium">Model 2024 | Brand: Zenith Motors</p>
+                    <div class="text-gray-300 space-y-1 text-sm mb-6">
+                        <p><strong>Company:</strong> Zenith Automotive Group</p>
+                        <p><strong>Details:</strong> 500+ km Range, All-Wheel Drive, Premium Package.</p>
+                        <p class="text-green-400 font-semibold">Status: Available for Immediate Booking</p>
+                    </div>
+                    <!-- BUTTONS FOR TEST DRIVE AND BOOK NOW -->
+                    <div class="flex gap-3">
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Zenith EV-X" 
+                                data-price="₹65,00,000"
+                                data-action="test-drive">
+                            Book Test Drive
+                        </button>
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-accent text-white font-semibold rounded-lg hover:bg-amber-600 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Zenith EV-X" 
+                                data-price="₹65,00,000"
+                                data-action="book-now">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Car 2 -->
+            <div class="car-card bg-dark-card rounded-xl overflow-hidden shadow-2xl hover:shadow-brand-blue/50 transition duration-500 transform hover:-translate-y-1">
+                <img class="w-full h-48 object-cover" 
+                     src="https://placehold.co/600x400/1e40af/ffffff?text=New+Turbo+Hatch" 
+                     alt="Sigma Hatchback GT"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/374151/ffffff?text=Image+Missing';">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-white">Sigma GT-R</h3>
+                        <!-- Price in INR Lakhs -->
+                        <span class="text-brand-accent text-2xl font-extrabold">₹35,00,000</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm font-medium">Model 2024 | Brand: Sigma Dynamics</p>
+                    <div class="text-gray-300 space-y-1 text-sm mb-6">
+                        <p><strong>Company:</strong> Sigma Sports Division</p>
+                        <p><strong>Details:</strong> 300 HP Turbo, Manual Transmission, Sport Bucket Seats.</p>
+                        <p class="text-green-400 font-semibold">Status: Limited Stock - Book Today</p>
+                    </div>
+                    <!-- BUTTONS FOR TEST DRIVE AND BOOK NOW -->
+                    <div class="flex gap-3">
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Sigma GT-R" 
+                                data-price="₹35,00,000"
+                                data-action="test-drive">
+                            Book Test Drive
+                        </button>
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-accent text-white font-semibold rounded-lg hover:bg-amber-600 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Sigma GT-R" 
+                                data-price="₹35,00,000"
+                                data-action="book-now">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Car 3 -->
+            <div class="car-card bg-dark-card rounded-xl overflow-hidden shadow-2xl hover:shadow-brand-blue/50 transition duration-500 transform hover:-translate-y-1">
+                <img class="w-full h-48 object-cover" 
+                     src="https://placehold.co/600x400/1e40af/ffffff?text=New+Luxury+Truck" 
+                     alt="Titan Heavy Duty"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/374151/ffffff?text=Image+Missing';">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-white">Titan HD Pro</h3>
+                        <!-- Price in INR Lakhs -->
+                        <span class="text-brand-accent text-2xl font-extrabold">₹95,00,000</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm font-medium">Model 2024 | Brand: Titan Trucks Co.</p>
+                    <div class="text-gray-300 space-y-1 text-sm mb-6">
+                        <p><strong>Company:</strong> Titan Heavy Duty Vehicles</p>
+                        <p><strong>Details:</strong> V8 Diesel Engine, Luxury Interior, Tow Package.</p>
+                        <p class="text-green-400 font-semibold">Status: Pre-order Available</p>
+                    </div>
+                    <!-- BUTTONS FOR TEST DRIVE AND BOOK NOW -->
+                    <div class="flex gap-3">
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Titan HD Pro" 
+                                data-price="₹95,00,000"
+                                data-action="test-drive">
+                            Book Test Drive
+                        </button>
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-accent text-white font-semibold rounded-lg hover:bg-amber-600 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Titan HD Pro" 
+                                data-price="₹95,00,000"
+                                data-action="book-now">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-Owned Cars Section -->
+    <section id="pre-owned" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12 border-b-4 border-brand-accent/50 pb-2 inline-block mx-auto text-white">
+            Certified Pre-Owned Selection
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Car Card Template (Used Car 1) -->
+            <div class="car-card bg-dark-card rounded-xl overflow-hidden shadow-2xl hover:shadow-brand-accent/50 transition duration-500 transform hover:-translate-y-1">
+                <img class="w-full h-48 object-cover" 
+                     src="https://placehold.co/600x400/f59e0b/0f172a?text=Used+Luxury+Sedan" 
+                     alt="Aura Sedan 300" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/374151/ffffff?text=Image+Missing';">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-white">Aura Sedan 300</h3>
+                        <!-- Price in INR Lakhs -->
+                        <span class="text-brand-accent text-2xl font-extrabold">₹21.5 Lakh</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm font-medium">Model 2019 | Brand: Aura Luxury</p>
+                    <div class="text-gray-300 space-y-1 text-sm mb-6">
+                        <p><strong>Mileage:</strong> 45,000 km</p>
+                        <p><strong>Condition:</strong> Certified Pre-Owned (CPO)</p>
+                        <p><strong>Details:</strong> One Owner, Full Service History, Sunroof.</p>
+                        <p class="text-brand-accent font-semibold">Status: Ready for Test Drive</p>
+                    </div>
+                    <!-- BUTTONS FOR TEST DRIVE AND BOOK NOW -->
+                    <div class="flex gap-3">
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Aura Sedan 300 (Pre-Owned)" 
+                                data-price="₹21.5 Lakh"
+                                data-action="test-drive">
+                            Book Test Drive
+                        </button>
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-accent text-white font-semibold rounded-lg hover:bg-amber-600 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Aura Sedan 300 (Pre-Owned)" 
+                                data-price="₹21.5 Lakh"
+                                data-action="book-now">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Used Car 2 -->
+            <div class="car-card bg-dark-card rounded-xl overflow-hidden shadow-2xl hover:shadow-brand-accent/50 transition duration-500 transform hover:-translate-y-1">
+                <img class="w-full h-48 object-cover" 
+                     src="https://placehold.co/600x400/f59e0b/0f172a?text=Used+Family+Minivan" 
+                     alt="Traveler Van"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/374151/ffffff?text=Image+Missing';">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-white">Traveler Van</h3>
+                        <!-- Price in INR Lakhs -->
+                        <span class="text-brand-accent text-2xl font-extrabold">₹14.99 Lakh</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm font-medium">Model 2017 | Brand: Family Fleet Co.</p>
+                    <div class="text-gray-300 space-y-1 text-sm mb-6">
+                        <p><strong>Mileage:</strong> 72,100 km</p>
+                        <p><strong>Condition:</strong> Excellent</p>
+                        <p><strong>Details:</strong> 8-Seater, Entertainment System, New Tires.</p>
+                        <p class="text-brand-accent font-semibold">Status: Reduced Price</p>
+                    </div>
+                    <!-- BUTTONS FOR TEST DRIVE AND BOOK NOW -->
+                    <div class="flex gap-3">
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Traveler Van (Pre-Owned)" 
+                                data-price="₹14.99 Lakh"
+                                data-action="test-drive">
+                            Book Test Drive
+                        </button>
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-accent text-white font-semibold rounded-lg hover:bg-amber-600 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="Traveler Van (Pre-Owned)" 
+                                data-price="₹14.99 Lakh"
+                                data-action="book-now">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Used Car 3 -->
+            <div class="car-card bg-dark-card rounded-xl overflow-hidden shadow-2xl hover:shadow-brand-accent/50 transition duration-500 transform hover:-translate-y-1">
+                <img class="w-full h-48 object-cover" 
+                     src="https://placehold.co/600x400/f59e0b/0f172a?text=Used+City+Car" 
+                     alt="City Runner Compact"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/374151/ffffff?text=Image+Missing';">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-white">City Runner</h3>
+                        <!-- Price in INR Lakhs -->
+                        <span class="text-brand-accent text-2xl font-extrabold">₹9.8 Lakh</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm font-medium">Model 2015 | Brand: Urban Vehicles</p>
+                    <div class="text-gray-300 space-y-1 text-sm mb-6">
+                        <p><strong>Mileage:</strong> 98,500 km</p>
+                        <p><strong>Condition:</strong> Good</p>
+                        <p><strong>Details:</strong> Great for Students, Fuel Efficient, New Battery.</p>
+                        <p class="text-brand-accent font-semibold">Status: Quick Sale</p>
+                    </div>
+                    <!-- BUTTONS FOR TEST DRIVE AND BOOK NOW -->
+                    <div class="flex gap-3">
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="City Runner (Pre-Owned)" 
+                                data-price="₹9.8 Lakh"
+                                data-action="test-drive">
+                            Book Test Drive
+                        </button>
+                        <button class="book-action-btn w-1/2 py-3 bg-brand-accent text-white font-semibold rounded-lg hover:bg-amber-600 transition duration-300 transform hover:scale-[1.01]" 
+                                data-car-name="City Runner (Pre-Owned)" 
+                                data-price="₹9.8 Lakh"
+                                data-action="book-now">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-card border-t border-slate-700 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 AutoHub - Find Your Car. All rights reserved.</p>
+            <div class="mt-4 space-x-4 text-sm">
+                <a href="#" class="hover:text-white transition duration-200">Finance Terms</a>
+                <a href="#" class="hover:text-white transition duration-200">Inspection Guarantee</a>
+                <a href="#" class="hover:text-white transition duration-200">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal (Hidden by default) -->
+    <div id="booking-modal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-[9999] opacity-0 invisible">
+        <div class="modal-content bg-dark-bg rounded-xl p-8 max-w-lg w-full shadow-2xl border-2 border-brand-blue transform scale-95">
+            <div class="flex justify-between items-center border-b pb-4 mb-6 border-slate-700">
+                <!-- Dynamic Title based on action -->
+                <h3 class="text-3xl font-bold text-white" id="modal-title">Submit Vehicle Request</h3>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-white transition duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <p class="text-gray-300 mb-4" id="modal-prompt">You are submitting a request for the following vehicle:</p>
+            <div class="p-4 mb-6 bg-slate-800 rounded-lg">
+                <p class="text-xl font-semibold text-brand-accent" id="modal-car-name">Car Name Placeholder</p>
+                <!-- Price placeholder updated to reflect Rupee format -->
+                <p class="text-2xl font-extrabold text-white" id="modal-car-price">Price Placeholder (₹)</p>
+            </div>
+
+            <form id="booking-form" class="space-y-4">
+                <div>
+                    <input type="text" placeholder="Your Full Name" required
+                           class="w-full px-4 py-3 rounded-lg border border-gray-600 bg-gray-700 text-white placeholder-gray-400 focus:border-brand-blue focus:ring-brand-blue">
+                </div>
+                <div>
+                    <input type="email" placeholder="Email Address" required
+                           class="w-full px-4 py-3 rounded-lg border border-gray-600 bg-gray-700 text-white placeholder-gray-400 focus:border-brand-blue focus:ring-brand-blue">
+                </div>
+                <div>
+                    <input type="tel" placeholder="Phone Number" required
+                           class="w-full px-4 py-3 rounded-lg border border-gray-600 bg-gray-700 text-white placeholder-gray-400 focus:border-brand-blue focus:ring-brand-blue">
+                </div>
+                
+                <!-- Neutral Action Button Text -->
+                <button type="submit" id="modal-action-btn" class="w-full py-3 mt-4 bg-brand-blue text-white font-bold rounded-lg hover:bg-indigo-700 transition duration-300 shadow-lg">
+                    Submit Request
+                </button>
+            </form>
+
+            <div id="modal-message" class="mt-4 text-center hidden p-3 rounded-lg font-medium text-green-300 bg-green-500/20"></div>
+            <!-- Hidden field to store the chosen action for JavaScript use -->
+            <input type="hidden" id="chosen-action" value="">
+        </div>
+    </div>
+
+ 
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Mobile Menu Logic ---
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+
+    // --- Modal Logic ---
+    const modal = document.getElementById('booking-modal');
+    const modalContent = modal ? modal.querySelector('.modal-content') : null;
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const bookActionButtons = document.querySelectorAll('.book-action-btn');
+
+    const modalTitle = document.getElementById('modal-title');
+    const modalPrompt = document.getElementById('modal-prompt');
+    const modalCarName = document.getElementById('modal-car-name');
+    const modalCarPrice = document.getElementById('modal-car-price');
+    const modalActionButton = document.getElementById('modal-action-btn');
+    const chosenActionInput = document.getElementById('chosen-action');
+    const bookingForm = document.getElementById('booking-form');
+    const modalMessage = document.getElementById('modal-message');
+
+    if (!modal || !modalContent || !closeModalBtn || !bookingForm) {
+        console.error('Modal elements not found in DOM.');
+        return;
+    }
+
+    function openModal(carName, price, action) {
+        modalCarName.textContent = carName;
+        modalCarPrice.textContent = price;
+        chosenActionInput.value = action;
+
+        let titleText = "";
+        let buttonText = "";
+        let promptText = "";
+
+        if (action === 'test-drive') {
+            titleText = "Schedule a Test Drive";
+            buttonText = "Confirm Test Drive Slot";
+            promptText = "Please provide your details to schedule a test drive for the vehicle:";
+            modalActionButton.classList.remove('bg-brand-accent', 'hover:bg-amber-600');
+            modalActionButton.classList.add('bg-brand-blue', 'hover:bg-indigo-700');
+        } else if (action === 'book-now') {
+            titleText = "Reserve Your Vehicle Now";
+            buttonText = "Submit Reservation Request";
+            promptText = "Please provide your details to submit a reservation request for the vehicle:";
+            modalActionButton.classList.remove('bg-brand-blue', 'hover:bg-indigo-700');
+            modalActionButton.classList.add('bg-brand-accent', 'hover:bg-amber-600');
+        } else {
+            titleText = "Submit Vehicle Request";
+            buttonText = "Submit Request";
+            promptText = "You are submitting a general request for the following vehicle:";
+        }
+
+        modalTitle.textContent = titleText;
+        modalActionButton.textContent = buttonText;
+        modalPrompt.textContent = promptText;
+
+        modalMessage.classList.add('hidden');
+        modalMessage.textContent = "";
+
+        modal.classList.remove('invisible', 'opacity-0');
+        modal.classList.add('opacity-100');
+        modalContent.classList.remove('scale-95');
+        modalContent.classList.add('scale-100');
+    }
+
+    function closeModal() {
+        modal.classList.remove('opacity-100');
+        modal.classList.add('opacity-0');
+        modalContent.classList.remove('scale-100');
+        modalContent.classList.add('scale-95');
+
+        setTimeout(() => {
+            modal.classList.add('invisible');
+            bookingForm.reset();
+            chosenActionInput.value = '';
+        }, 300);
+    }
+
+    // Attach click handlers to all car buttons
+    bookActionButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const carName = this.getAttribute('data-car-name');
+            const price = this.getAttribute('data-price');
+            const action = this.getAttribute('data-action');
+            openModal(carName, price, action);
+        });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // --- Send data to backend using fetch() ---
+    bookingForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const carName = modalCarName.textContent;
+        const carPrice = modalCarPrice.textContent.replace(/[^\d]/g, '');
+        const action = chosenActionInput.value;
+
+        const inputs = bookingForm.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]');
+        const customerName = inputs[0].value;
+        const email = inputs[1].value;
+        const phone = inputs[2].value;
+
+        let url = '';
+        if (action === 'test-drive') {
+    url = 'http://localhost:5000/api/test-drive';
+} else if (action === 'book-now') {
+    url = 'http://localhost:5000/api/booking';
+} else {
+    url = 'http://localhost:5000/api/request';
+}
+
+
+        const payload = {
+            car_name: carName,
+            car_price: carPrice,
+            customer_name: customerName,
+            email: email,
+            phone: phone
+        };
+
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            let successMessage = `Success! Your request for the ${carName} has been received. A specialist will contact you shortly.`;
+            if (action === 'test-drive') {
+                successMessage = `Confirmed! Your Test Drive request for the ${carName} has been scheduled. Check your email for confirmation details.`;
+            } else if (action === 'book-now') {
+                successMessage = `Confirmed! Your reservation request for the ${carName} has been successfully submitted. We will contact you within one hour to finalize the booking.`;
+            }
+
+            modalMessage.textContent = successMessage;
+            modalMessage.classList.remove('hidden', 'text-red-300');
+
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        } catch (err) {
+            console.error(err);
+            modalMessage.textContent = 'There was an error submitting your request. Please try again.';
+            modalMessage.classList.remove('hidden');
+            modalMessage.classList.add('text-red-300');
+        }
+    });
+});
+</script>
+
+    
+    </body>
+</html>
